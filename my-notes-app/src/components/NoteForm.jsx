@@ -1,6 +1,6 @@
 import React from 'react'
 
-const NoteForm = ({formData, setFormData, notes, setNotes}) => {
+const NoteForm = ({formData, setFormData, notes, setNotes, onAdd, editId}) => {
 
     const handleChange = (e) =>{
         setFormData({
@@ -8,26 +8,6 @@ const NoteForm = ({formData, setFormData, notes, setNotes}) => {
             [e.target.name]: e.target.value
         })
     }
-
-    const handleAdd = () =>{
-        const newId = 
-            notes.length > 0
-            ? Math.max(...notes.map(n=>n.id))+1
-            :1
-
-        const newNote = {id:newId, ...formData}
-
-        setNotes([...notes,newNote])
-
-        setFormData({
-            title:"",
-            content:"",
-            category:""
-        })
-    }
-
-    console.log(notes)
-
   return (
     <>
     <div className='p-6 bg-white mx-auto rounded-lg shadow-md max-w-md mb-8 mt-8'>
@@ -53,7 +33,7 @@ const NoteForm = ({formData, setFormData, notes, setNotes}) => {
             onChange={handleChange}/>
 
             <button className='bg-blue-500 px-2 py-1 text-white hover:bg-blue-600 rounded-md'
-            onClick={()=>handleAdd()}>Add Note</button>
+            onClick={onAdd}>{editId?"Update Note":"Add Note"}</button>
             {console.log(notes)}
 
 
